@@ -1,0 +1,182 @@
+/* --- Global Styles & Dark Mode --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    
+    /* --- NEW BACKGROUND --- */
+    background: radial-gradient(ellipse at center, #2b2b2b 0%, #121212 100%);
+    background-attachment: fixed; /* Keeps gradient from scrolling */
+    
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh; /* Ensures gradient fills the whole page */
+}
+
+header {
+    /* We're layering a semi-transparent color ON TOP of the image */
+    background: 
+        /* This is the dark overlay. 
+          #121212 is our main body color.
+          0.85 means 85% opaque. You can change this (e.g., 0.7) to show more image.
+        */
+        linear-gradient(rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.6)),
+        
+        /* This is the image from above */
+        url('header-bg.png');
+
+    background-size: cover;     /* Makes the image cover the whole area */
+    background-position: center; /* Centers the image */
+
+    text-align: center;
+    border-bottom: 1px solid #333;
+
+    /* I made the padding larger so the header is taller.
+      This gives more space to actually see the background.
+    */
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Input & Button Base Styles --- */
+input[type="text"],
+input[type="number"],
+button {
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #252525;
+    color: #e0e0e0;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+button {
+    cursor: pointer;
+    background-color: #007bff;
+    border-color: #007bff;
+    color: #ffffff;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Category List & Rows --- */
+#category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spacing between rows */
+    margin-bottom: 20px;
+}
+
+.category-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-name {
+    width: 200px; /* Fixed width for name */
+}
+
+.category-weight,
+.category-score-number {
+    width: 90px; /* Fixed width for number inputs */
+}
+
+/* Make slider take remaining space */
+.category-score-slider {
+    flex-grow: 1;
+    margin: 0 5px;
+}
+
+.category-contribution {
+    width: 150px; /* Fixed width for contribution */
+    text-align: right;
+    font-family: monospace; /* Good for numbers */
+    font-size: 1.1em;
+    color: #87ceeb; /* Light blue */
+}
+
+.remove-btn {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    width: 80px;
+}
+
+.remove-btn:hover {
+    background-color: #c82333;
+}
+
+/* --- Controls (Add Button & Total Weight) --- */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    margin-bottom: 20px;
+}
+
+#total-weight-display {
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* Class to be added by JS */
+.total-weight-warning {
+    color: #ffc107; /* Yellow warning */
+}
+.total-weight-error {
+    color: #dc3545; /* Red error */
+}
+.total-weight-success {
+    color: #28a745; /* Green success */
+}
+
+
+/* --- Results (Final Score) --- */
+.results {
+    text-align: right;
+}
+
+.results h2 {
+    color: #aaa;
+    font-weight: 400;
+    font-size: 1.2em;
+}
+
+#final-score-display {
+    font-size: 3em;
+    font-weight: 600;
+    color: #007bff; /* Bright blue */
+    margin-top: 5px;
+}

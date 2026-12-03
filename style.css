@@ -180,3 +180,40 @@ button:hover {
     color: #007bff; /* Bright blue */
     margin-top: 5px;
 }
+
+/* --- Course Bar (switch / create / rename / delete courses) --- */
+.course-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.course-bar label {
+    color: #aaa;
+}
+
+#course-select {
+    flex-grow: 1;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    background-color: #252525;
+    color: #e0e0e0;
+}
+
+.secondary-btn {
+    background-color: #444;
+    border-color: #444;
+}
+
+.secondary-btn:hover {
+    background-color: #555;
+}
+
+.course-bar .remove-btn {
+    width: auto;
+}
